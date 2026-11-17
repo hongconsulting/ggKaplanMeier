@@ -160,7 +160,7 @@ ggKM.WH <- function(data_input, method) {
 #'       package)
 #'       \item `"TG"`: Thomas–Grunkemeier likelihood-ratio method⁵ (via the 
 #'       `WHKMconf` package)
-#'       \item `"BPCP"`: mid-p beta product confidence procedure⁶ (via the
+#'       \item `"BPCP"`: mid-*p* beta product confidence procedure⁶ (via the
 #'       `bpcp` package)
 #'     }
 #'     \item Simultaneous confidence bands:
@@ -467,12 +467,8 @@ ggKM <- function(time, status, group = NULL,
     } else if (risk.table == 2) {
       if (n_group > 1) {
         data_risk$strata <- factor(as.numeric(sub("strata=", "", s$strata)), levels = levels_order)
-        risk.text.y <- ggplot2::element_blank()
       } else {
-        # single row: horizontal "At risk" label in place of the rotated title
-        data_risk$strata <- factor("At risk")
-        risk.text.y <- ggplot2::element_text(margin = ggplot2::margin(r = margin.risk),
-                                             size = textsize.axis, colour = "black")
+        data_risk$strata <- factor(levels_order, levels = levels_order)
       }
       colors_risk <- colors[seq_len(n_group)]
       g_risk <- ggplot2::ggplot(
@@ -487,23 +483,20 @@ ggKM <- function(time, status, group = NULL,
         ggplot2::theme(
           axis.line   = ggplot2::element_blank(),
           axis.text.x = ggplot2::element_blank(),
-          axis.text.y = risk.text.y,
+          axis.text.y = ggplot2::element_blank(),
           axis.ticks  = ggplot2::element_blank(),
           axis.title  = ggplot2::element_blank(),
           panel.grid  = ggplot2::element_blank(),
           plot.title = ggplot2::element_text(hjust = 0, size = textsize.axis,
                                              margin = ggplot2::margin(b = 0)),
           plot.title.position = "plot"
-        ) + ggplot2::labs(y = NULL)
-      if (n_group > 1) {
-        g_risk <- g_risk +
-          ggplot2::annotation_custom(
-            grid::textGrob(
-              "At risk", rot = 90, x = grid::unit(-2.75, "lines"),
-              gp = grid::gpar(fontsize = textsize.axis)
-            )
+        ) + ggplot2::labs(y = NULL) +
+        ggplot2::annotation_custom(
+          grid::textGrob(
+            "At risk", rot = 90, x = grid::unit(-2.75, "lines"),
+            gp = grid::gpar(fontsize = textsize.axis)
           )
-      }
+        )
     } else stop("[ggKM] invalid risk.table")
     if (risk.table == 2) {
       y_lab <- "" # dummy title for spacing

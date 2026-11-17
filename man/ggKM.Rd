@@ -73,7 +73,7 @@ observation³
 package)
 \item \code{"TG"}: Thomas–Grunkemeier likelihood-ratio method⁵ (via the
 \code{WHKMconf} package)
-\item \code{"BPCP"}: mid-p beta product confidence procedure⁶ (via the
+\item \code{"BPCP"}: mid-\emph{p} beta product confidence procedure⁶ (via the
 \code{bpcp} package)
 }
 \item Simultaneous confidence bands:

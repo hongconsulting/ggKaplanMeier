@@ -37,6 +37,7 @@ ggKM(
   max.t = NULL,
   risk.table = 2,
   risk.table.prop = 0.1,
+  risk.table.zero = FALSE,
   t.labels = NULL,
   textsize.axis = 12,
   textsize.legend = 12,
@@ -72,8 +73,8 @@ observation³
 package)
 \item \code{"TG"}: Thomas–Grunkemeier likelihood-ratio method⁵ (via the
 \code{WHKMconf} package)
-\item \code{"BPCP"}: beta product confidence procedure⁶ (via the \code{bpcp}
-package)
+\item \code{"BPCP"}: mid-p beta product confidence procedure⁶ (via the
+\code{bpcp} package)
 }
 \item Simultaneous confidence bands:
 \itemize{
@@ -158,6 +159,9 @@ the Kaplan–Meier plot and risk table are displayed.}
 }}
 
 \item{risk.table.prop}{Relative height of the risk table. Default = \code{0.1}.}
+
+\item{risk.table.zero}{Logical; if \code{TRUE}, numbers at risk of zero are shown
+as \code{0}, otherwise they are left blank. Default = \code{FALSE}.}
 
 \item{t.labels}{Optional string vector specifying custom labels for the
 time-axis breaks defined by \code{breaks.t}.}

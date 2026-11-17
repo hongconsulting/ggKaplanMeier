@@ -175,10 +175,7 @@ time-axis breaks defined by \code{breaks.t}.}
 \item{weights}{Optional numeric vector of observation weights.}
 }
 \value{
-A \code{ggplot} (+ \code{patchwork} if \code{risk.table} ≥ \code{1}) object. The returned
-object also stores the processed input \code{time}, \code{status}, and \code{group} as attributes.
-
-A \code{ggplot} object (combined with \code{patchwork} if \verb{risk.table ≥ 1}).
+A \code{ggplot} (and \code{patchwork} if \code{risk.table} ≥ \code{1}) object.
 The returned object stores additional data as attributes:
 \itemize{
 \item Processed input data:

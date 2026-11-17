@@ -230,10 +230,7 @@ ggKM.WH <- function(data_input, method) {
 #' @param title.s Y-axis (survival) title. Default = `"Survival"`.
 #' @param title.t X-axis (time) title. Default = `"Time"`.
 #' @param weights Optional numeric vector of observation weights.
-#' @return A `ggplot` (+ `patchwork` if `risk.table` ≥ `1`) object. The returned 
-#' object also stores the processed input `time`, `status`, and `group` as attributes.
-#' 
-#' @return A `ggplot` object (combined with `patchwork` if `risk.table ≥ 1`). 
+#' @return A `ggplot` (and `patchwork` if `risk.table` ≥ `1`) object. 
 #' The returned object stores additional data as attributes:
 #' \itemize{
 #'   \item Processed input data:
@@ -354,27 +351,17 @@ ggKM <- function(time, status, group = NULL,
   if (is.null(t.labels)) t.labels <- breaks.t
   data_input <- data.frame("time" = time, "status" = status, "strata" = group, "w" = w)
   data_censor <- data_input[data_input$status == 0,]
-  if (F) {
-    fit <- survival::survfit(survival::Surv(time, status) ~ strata, 
-                             data = data_input, conf.type = "log-log", 
-                             conf.lower = "modified", weights = w)
-    s <- data.frame("time" = fit$time, "surv" = fit$surv, "lower" = fit$lower, "upper" = fit$upper)
-    if (n_group == 1) {
-      s$strata <- 1
-    } else {
-      x <- as.numeric(fit$strata)
-      s$strata <- rep(seq_along(x), times = x)
-    }
+  modified <- CI == "modcloglog"
+  fit <- survival::survfit(survival::Surv(time, status) ~ strata,
+                           data = data_input, conf.type = "log-log",
+                           conf.lower = if (modified) "modified" else "usual",
+                           weights = w)
+  # the modified lower limit also changes at censored times
+  s <- summary(fit, censored = modified)
+  if (n_group == 1) {
+    s$strata <- rep(1, length(s$time))
   } else {
-    fit <- survival::survfit(survival::Surv(time, status) ~ strata, 
-                             data = data_input, conf.type = "log-log", 
-                             conf.lower = "usual", weights = w)
-    s <- summary(fit)
-    if (n_group == 1) {
-      s$strata <- rep(1, length(s$time))
-    } else {
-      s$strata <- as.numeric(sub("strata=", "", s$strata))
-    }
+    s$strata <- as.numeric(sub("strata=", "", s$strata))
   }
   if (CI == "cloglog" | CI == "modcloglog" | CI == "none") {
     data_summary <- data.frame(s[c("time", "surv", "lower", "upper", "strata")])
@@ -821,7 +808,7 @@ ggKM.Xvs1 <- function(KMtime0, KMlower0, KMsurv0, KMupper0, KMatrisk0,
   if (is.null(t.labels)) t.labels <- breaks.t
   x_lim <- c(0, max.t)
   levels_order <- c(0, 1)
-  data_step <- ggKaplanMeier:::ggKM.step(data_summary, data_input, max.t)
+  data_step <- ggKM.step(data_summary, data_input, max.t)
   data_step$fstrata <- factor(data_step$strata, levels = levels_order)
   data_pruned <- data_step[!is.na(data_step$lower),]
   # ---- KM plot ----
@@ -857,7 +844,7 @@ ggKM.Xvs1 <- function(KMtime0, KMlower0, KMsurv0, KMupper0, KMatrisk0,
                            alpha = CI.alpha, colour = NA)
   }
   # censor marks: arm 1 only
-  data_censor <- ggKaplanMeier:::ggKM.censor(summary1, input1)
+  data_censor <- ggKM.censor(summary1, input1)
   if (!is.null(data_censor$time)) {
     data_censor$fstrata <- factor(data_censor$strata, levels = levels_order)
     g_KM <- g_KM + ggplot2::geom_segment(

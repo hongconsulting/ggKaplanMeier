@@ -37,7 +37,7 @@ remotes::install_github("hongconsulting/ggKaplanMeier")
 library(ggKaplanMeier)
 data <- survival::lung
 fig1a <- ggKM(data$time * 12 / 365.2425, data$status - 1, breaks.t = seq(0, 30, 6), 
-              colors = "#009F6B", risk.table = 1, title.s = "Overall survival", title.t = "Time (months)")
+              colors = "#009F6B", title.s = "Overall survival", title.t = "Time (months)")
 print(fig1a)
 ```
 

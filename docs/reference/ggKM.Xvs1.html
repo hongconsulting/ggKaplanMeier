@@ -9,7 +9,7 @@ multiply imputed datasets); arm 1 is individual-level survival data."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">ggKaplanMeier</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,10 +67,10 @@ multiply imputed datasets); arm 1 is individual-level survival data.</p>
 <span>  legend.nrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  legend.pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  legend.text.align <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  margin.KM.b <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.l <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.r <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.t <span class="op">=</span> <span class="fl">4</span>,</span>
+<span>  margin.plot.b <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.l <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.r <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.t <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  margin.risk <span class="op">=</span> <span class="fl">16</span>,</span>
 <span>  line.width <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  line.height <span class="op">=</span> <span class="fl">0.025</span>,</span>
@@ -118,19 +118,171 @@ multiply imputed datasets); arm 1 is individual-level survival data.</p>
 <dd><p>Integer vector event indicator for arm 1 (<code>1</code> = event, <code>0</code> = censored).</p></dd>
 
 
+<dt id="arg-breaks-s">breaks.s<a class="anchor" aria-label="anchor" href="#arg-breaks-s"></a></dt>
+<dd><p>Y-axis (survival) tick marks. Default = <code>seq(0, 1, 0.25)</code>.</p></dd>
+
+
+<dt id="arg-breaks-t">breaks.t<a class="anchor" aria-label="anchor" href="#arg-breaks-t"></a></dt>
+<dd><p>X-axis (time) tick marks. Default =
+<code>seq(0, max(time), by = 12)</code>.</p></dd>
+
+
 <dt id="arg-ci">CI<a class="anchor" aria-label="anchor" href="#arg-ci"></a></dt>
 <dd><p>Logical; draw confidence intervals. Default = <code>TRUE</code>. Arm 0 uses the
 supplied limits and arm 1 uses Greenwood's variance with the complementary
 log–log transformation.</p></dd>
 
 
+<dt id="arg-ci-alpha">CI.alpha<a class="anchor" aria-label="anchor" href="#arg-ci-alpha"></a></dt>
+<dd><p>Alpha transparency of the confidence intervals. Default =
+<code>0.2</code>.</p></dd>
+
+
+<dt id="arg-colors">colors<a class="anchor" aria-label="anchor" href="#arg-colors"></a></dt>
+<dd><p>Vector of colors of the curves. Default = <code>c("#0087BD",  "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")</code>.</p></dd>
+
+
 <dt id="arg-digits-fixed">digits.fixed<a class="anchor" aria-label="anchor" href="#arg-digits-fixed"></a></dt>
 <dd><p>Decimal places for arm 0's number at risk. Default = <code>1</code>.</p></dd>
+
+
+<dt id="arg-grid-color">grid.color<a class="anchor" aria-label="anchor" href="#arg-grid-color"></a></dt>
+<dd><p>Gridline color. Default = <code>grDevices::rgb(0.95, 0.95, 0.95)</code>.</p></dd>
+
+
+<dt id="arg-grid-s">grid.s<a class="anchor" aria-label="anchor" href="#arg-grid-s"></a></dt>
+<dd><p>Horizontal gridline positions. Default = <code>seq(0, 1, 0.25)</code>.</p></dd>
+
+
+<dt id="arg-grid-t">grid.t<a class="anchor" aria-label="anchor" href="#arg-grid-t"></a></dt>
+<dd><p>Vertical gridline positions. Default = <code>NULL</code>.</p></dd>
+
+
+<dt id="arg-grid-width">grid.width<a class="anchor" aria-label="anchor" href="#arg-grid-width"></a></dt>
+<dd><p>Gridline thickness. Default = <code>0.5</code>.</p></dd>
+
+
+<dt id="arg-legend-direction">legend.direction<a class="anchor" aria-label="anchor" href="#arg-legend-direction"></a></dt>
+<dd><p>Legend orientation; either <code>"vertical"</code> (default) or
+<code>"horizontal"</code>.</p></dd>
+
+
+<dt id="arg-legend-just">legend.just<a class="anchor" aria-label="anchor" href="#arg-legend-just"></a></dt>
+<dd><p>Alignment anchor for the legend relative to its position.
+Can be a single keyword (e.g., <code>"center"</code>), a keyword pair specifying
+horizontal and vertical justification (e.g., <code>c("left", "top")</code>,
+<code>c("right", "bottom")</code>) respectively, or a numeric vector of length 2 giving
+relative coordinates within the plot area. Default = <code>c("right", "top")</code>.</p></dd>
+
+
+<dt id="arg-legend-label-pos">legend.label.pos<a class="anchor" aria-label="anchor" href="#arg-legend-label-pos"></a></dt>
+<dd><p>Legend label position (<code>"left"</code> or <code>"right"</code>)
+relative to the legend symbol. Default = <code>"left"</code>.</p></dd>
+
+
+<dt id="arg-legend-labels">legend.labels<a class="anchor" aria-label="anchor" href="#arg-legend-labels"></a></dt>
+<dd><p>Character vector of group labels.</p></dd>
+
+
+<dt id="arg-legend-ncol">legend.ncol<a class="anchor" aria-label="anchor" href="#arg-legend-ncol"></a></dt>
+<dd><p>Integer specifying the number of columns in the legend.
+Default = <code>NULL</code>.</p></dd>
+
+
+<dt id="arg-legend-nrow">legend.nrow<a class="anchor" aria-label="anchor" href="#arg-legend-nrow"></a></dt>
+<dd><p>Integer specifying the number of rows in the legend.
+Default = <code>NULL</code>.</p></dd>
+
+
+<dt id="arg-legend-pos">legend.pos<a class="anchor" aria-label="anchor" href="#arg-legend-pos"></a></dt>
+<dd><p>Position of the legend. Can be a keyword such as <code>"none"</code>,
+<code>"left"</code>, <code>"right"</code>, <code>"bottom"</code>, or <code>"top"</code>, or a numeric vector of length 2
+giving relative coordinates within the plot area. Default = <code>c(1, 1)</code>.
+Set to <code>"none"</code> if <code>group</code> is <code>NULL</code>.</p></dd>
+
+
+<dt id="arg-legend-text-align">legend.text.align<a class="anchor" aria-label="anchor" href="#arg-legend-text-align"></a></dt>
+<dd><p>Legend text alignment: <code>0</code> = left, <code>0.5</code> = center,
+<code>1</code> = right. Default = <code>1</code>.</p></dd>
+
+
+<dt id="arg-margin-plot-b">margin.plot.b<a class="anchor" aria-label="anchor" href="#arg-margin-plot-b"></a></dt>
+<dd><p>Numeric value specifying the size of the plot bottom
+margin in points. Default = <code>0</code>.</p></dd>
+
+
+<dt id="arg-margin-plot-l">margin.plot.l<a class="anchor" aria-label="anchor" href="#arg-margin-plot-l"></a></dt>
+<dd><p>Numeric value specifying the size of the plot left
+margin in points. Default = <code>0</code>.</p></dd>
+
+
+<dt id="arg-margin-plot-r">margin.plot.r<a class="anchor" aria-label="anchor" href="#arg-margin-plot-r"></a></dt>
+<dd><p>Numeric value specifying the size of the plot right
+margin in points. Default = <code>0</code>.</p></dd>
+
+
+<dt id="arg-margin-plot-t">margin.plot.t<a class="anchor" aria-label="anchor" href="#arg-margin-plot-t"></a></dt>
+<dd><p>Numeric value specifying the size of the plot top margin
+in points. Default = <code>4</code>.</p></dd>
+
+
+<dt id="arg-margin-risk">margin.risk<a class="anchor" aria-label="anchor" href="#arg-margin-risk"></a></dt>
+<dd><p>Numeric value specifying the horizontal spacing between
+the risk table labels and the risk table. Default = <code>16</code>.</p></dd>
+
+
+<dt id="arg-line-width">line.width<a class="anchor" aria-label="anchor" href="#arg-line-width"></a></dt>
+<dd><p>Line width survival curves and censor marks. Default = <code>0.5</code>.</p></dd>
+
+
+<dt id="arg-line-height">line.height<a class="anchor" aria-label="anchor" href="#arg-line-height"></a></dt>
+<dd><p>Height of censor marks. Default = <code>0.025</code>.</p></dd>
+
+
+<dt id="arg-max-t">max.t<a class="anchor" aria-label="anchor" href="#arg-max-t"></a></dt>
+<dd><p>Optional numeric value specifying the maximum time up to which
+the Kaplan–Meier plot and risk table are displayed.</p></dd>
+
+
+<dt id="arg-risk-table">risk.table<a class="anchor" aria-label="anchor" href="#arg-risk-table"></a></dt>
+<dd><p>Integer specifying the risk table mode:</p><ul><li><p><code>0</code>: No risk table</p></li>
+<li><p><code>1</code>: Labelled risk table</p></li>
+<li><p><code>2</code> (default): Color-coded risk table</p></li>
+</ul></dd>
+
+
+<dt id="arg-risk-table-prop">risk.table.prop<a class="anchor" aria-label="anchor" href="#arg-risk-table-prop"></a></dt>
+<dd><p>Relative height of the risk table. Default = <code>0.1</code>.</p></dd>
+
+
+<dt id="arg-t-labels">t.labels<a class="anchor" aria-label="anchor" href="#arg-t-labels"></a></dt>
+<dd><p>Optional string vector specifying custom labels for the
+time-axis breaks defined by <code>breaks.t</code>.</p></dd>
+
+
+<dt id="arg-textsize-axis">textsize.axis<a class="anchor" aria-label="anchor" href="#arg-textsize-axis"></a></dt>
+<dd><p>Axis text size. Default = <code>12</code>.</p></dd>
+
+
+<dt id="arg-textsize-legend">textsize.legend<a class="anchor" aria-label="anchor" href="#arg-textsize-legend"></a></dt>
+<dd><p>Legend text size. Default = <code>12</code>.</p></dd>
+
+
+<dt id="arg-textsize-risk">textsize.risk<a class="anchor" aria-label="anchor" href="#arg-textsize-risk"></a></dt>
+<dd><p>Risk table text size. Default = <code>12</code>.</p></dd>
+
+
+<dt id="arg-title-s">title.s<a class="anchor" aria-label="anchor" href="#arg-title-s"></a></dt>
+<dd><p>Y-axis (survival) title. Default = <code>"Survival"</code>.</p></dd>
+
+
+<dt id="arg-title-t">title.t<a class="anchor" aria-label="anchor" href="#arg-title-t"></a></dt>
+<dd><p>X-axis (time) title. Default = <code>"Time"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Other arguments are as in <code>ggKM</code>. No censor marks are drawn for arm 0.</p>
+    <p>No censor marks are drawn for arm 0.</p>
     </div>
 
     <div class="section level2">

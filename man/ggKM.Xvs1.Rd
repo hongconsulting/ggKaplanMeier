@@ -30,10 +30,10 @@ ggKM.Xvs1(
   legend.nrow = NULL,
   legend.pos = c(1, 1),
   legend.text.align = 1,
-  margin.KM.b = 0,
-  margin.KM.l = 0,
-  margin.KM.r = 0,
-  margin.KM.t = 4,
+  margin.plot.b = 0,
+  margin.plot.l = 0,
+  margin.plot.r = 0,
+  margin.plot.t = 4,
   margin.risk = 16,
   line.width = 0.5,
   line.height = 0.025,
@@ -63,18 +63,108 @@ ggKM.Xvs1(
 
 \item{survstatus1}{Integer vector event indicator for arm 1 (\code{1} = event, \code{0} = censored).}
 
+\item{breaks.s}{Y-axis (survival) tick marks. Default = \code{seq(0, 1, 0.25)}.}
+
+\item{breaks.t}{X-axis (time) tick marks. Default =
+\code{seq(0, max(time), by = 12)}.}
+
 \item{CI}{Logical; draw confidence intervals. Default = \code{TRUE}. Arm 0 uses the
 supplied limits and arm 1 uses Greenwood's variance with the complementary
 log–log transformation.}
 
+\item{CI.alpha}{Alpha transparency of the confidence intervals. Default =
+\code{0.2}.}
+
+\item{colors}{Vector of colors of the curves. Default = \code{c("#0087BD",  "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")}.}
+
 \item{digits.fixed}{Decimal places for arm 0's number at risk. Default = \code{1}.}
+
+\item{grid.color}{Gridline color. Default = \code{grDevices::rgb(0.95, 0.95, 0.95)}.}
+
+\item{grid.s}{Horizontal gridline positions. Default = \code{seq(0, 1, 0.25)}.}
+
+\item{grid.t}{Vertical gridline positions. Default = \code{NULL}.}
+
+\item{grid.width}{Gridline thickness. Default = \code{0.5}.}
+
+\item{legend.direction}{Legend orientation; either \code{"vertical"} (default) or
+\code{"horizontal"}.}
+
+\item{legend.just}{Alignment anchor for the legend relative to its position.
+Can be a single keyword (e.g., \code{"center"}), a keyword pair specifying
+horizontal and vertical justification (e.g., \code{c("left", "top")},
+\code{c("right", "bottom")}) respectively, or a numeric vector of length 2 giving
+relative coordinates within the plot area. Default = \code{c("right", "top")}.}
+
+\item{legend.label.pos}{Legend label position (\code{"left"} or \code{"right"})
+relative to the legend symbol. Default = \code{"left"}.}
+
+\item{legend.labels}{Character vector of group labels.}
+
+\item{legend.ncol}{Integer specifying the number of columns in the legend.
+Default = \code{NULL}.}
+
+\item{legend.nrow}{Integer specifying the number of rows in the legend.
+Default = \code{NULL}.}
+
+\item{legend.pos}{Position of the legend. Can be a keyword such as \code{"none"},
+\code{"left"}, \code{"right"}, \code{"bottom"}, or \code{"top"}, or a numeric vector of length 2
+giving relative coordinates within the plot area. Default = \code{c(1, 1)}.
+Set to \code{"none"} if \code{group} is \code{NULL}.}
+
+\item{legend.text.align}{Legend text alignment: \code{0} = left, \code{0.5} = center,
+\code{1} = right. Default = \code{1}.}
+
+\item{margin.plot.b}{Numeric value specifying the size of the plot bottom
+margin in points. Default = \code{0}.}
+
+\item{margin.plot.l}{Numeric value specifying the size of the plot left
+margin in points. Default = \code{0}.}
+
+\item{margin.plot.r}{Numeric value specifying the size of the plot right
+margin in points. Default = \code{0}.}
+
+\item{margin.plot.t}{Numeric value specifying the size of the plot top margin
+in points. Default = \code{4}.}
+
+\item{margin.risk}{Numeric value specifying the horizontal spacing between
+the risk table labels and the risk table. Default = \code{16}.}
+
+\item{line.width}{Line width survival curves and censor marks. Default = \code{0.5}.}
+
+\item{line.height}{Height of censor marks. Default = \code{0.025}.}
+
+\item{max.t}{Optional numeric value specifying the maximum time up to which
+the Kaplan–Meier plot and risk table are displayed.}
+
+\item{risk.table}{Integer specifying the risk table mode:
+\itemize{
+\item \code{0}: No risk table
+\item \code{1}: Labelled risk table
+\item \code{2} (default): Color-coded risk table
+}}
+
+\item{risk.table.prop}{Relative height of the risk table. Default = \code{0.1}.}
+
+\item{t.labels}{Optional string vector specifying custom labels for the
+time-axis breaks defined by \code{breaks.t}.}
+
+\item{textsize.axis}{Axis text size. Default = \code{12}.}
+
+\item{textsize.legend}{Legend text size. Default = \code{12}.}
+
+\item{textsize.risk}{Risk table text size. Default = \code{12}.}
+
+\item{title.s}{Y-axis (survival) title. Default = \code{"Survival"}.}
+
+\item{title.t}{X-axis (time) title. Default = \code{"Time"}.}
 }
 \description{
 Arm 0 is a survival curve supplied as vectors (for example, pooled across
 multiply imputed datasets); arm 1 is individual-level survival data.
 }
 \details{
-Other arguments are as in \code{ggKM}. No censor marks are drawn for arm 0.
+No censor marks are drawn for arm 0.
 }
 \examples{
 data <- survival::lung

@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggKaplanMeier</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -251,9 +251,30 @@
 <p><img src="reference/figures/README-example_4-1.png"><!-- --></p>
 </div>
 <div class="section level2">
+<h2 id="example-multistate-model-aalenjohansen">Example: multistate model (Aalen–Johansen)<a class="anchor" aria-label="anchor" href="#example-multistate-model-aalenjohansen"></a>
+</h2>
+<p>Probability of being in complete remission (CR) in an acute myeloid leukaemia trial. Patients enter CR and may leave it by relapse or death.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hongconsulting/ggKaplanMeier" class="external-link">ggKaplanMeier</a></span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survival/man/myeloid.html" class="external-link">myeloid</a></span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/tmerge.html" class="external-link">tmerge</a></span><span class="op">(</span><span class="va">data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"trt"</span><span class="op">)</span><span class="op">]</span>, <span class="va">data</span>, id <span class="op">=</span> <span class="va">id</span>,</span>
+<span>                         death <span class="op">=</span> <span class="fu">event</span><span class="op">(</span><span class="va">futime</span>, <span class="va">death</span><span class="op">)</span>, cr <span class="op">=</span> <span class="fu">event</span><span class="op">(</span><span class="va">crtime</span><span class="op">)</span>,</span>
+<span>                         relapse <span class="op">=</span> <span class="fu">event</span><span class="op">(</span><span class="va">rltime</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">data</span><span class="op">$</span><span class="va">event</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">death</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"death"</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">relapse</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"relapse"</span>,</span>
+<span>                            <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cr</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"CR"</span>, <span class="st">"censor"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fig1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ggAJ.html">ggAJ</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">id</span>, <span class="va">data</span><span class="op">$</span><span class="va">tstart</span> <span class="op">*</span> <span class="fl">12</span> <span class="op">/</span> <span class="fl">365.2425</span>, <span class="va">data</span><span class="op">$</span><span class="va">tstop</span> <span class="op">*</span> <span class="fl">12</span> <span class="op">/</span> <span class="fl">365.2425</span>,</span>
+<span>             <span class="va">data</span><span class="op">$</span><span class="va">event</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">trt</span> <span class="op">==</span> <span class="st">"B"</span><span class="op">)</span>, state <span class="op">=</span> <span class="st">"CR"</span>,</span>
+<span>             legend.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arm A"</span>, <span class="st">"Arm B"</span><span class="op">)</span>,</span>
+<span>             title.s <span class="op">=</span> <span class="st">"Probability of being in CR"</span>, title.t <span class="op">=</span> <span class="st">"Time (months)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">fig1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example_5-1.png"><!-- --></p>
+</div>
+<div class="section level2">
 <h2 id="further-reading">Further Reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>
 </h2>
 <ol style="list-style-type: decimal">
+<li>Aalen, O.O. and Johansen, S., 1978. An empirical transition matrix for non-homogeneous Markov chains based on censored observations. <em>Scandinavian Journal of Statistics</em>, 5(3), pp. 141–150.</li>
 <li>Brookmeyer, R. and Crowley, J., 1982. A confidence interval for the median survival time. <em>Biometrics</em>, pp. 29–41.</li>
 <li>Cox, D.R., 1972. Regression Models and Life-Tables. <em>Journal of the Royal Statistical Society</em>, Series B. 34(2), pp. 187–220.</li>
 <li>Dorey, F.J. and Korn, E.L., 1987. Effective sample sizes for confidence intervals for survival probabilities. <em>Statistics in Medicine</em>, 6(6), pp. 679–687.</li>
@@ -263,6 +284,7 @@
 <li>Klein, J.P., Logan, B., Harhoff, M. and Andersen, P.K., 2007. Analyzing survival curves at a fixed point in time. <em>Statistics in Medicine</em>, 26(24), pp. 4505–4519.</li>
 <li>Nair, V.N., 1984. Conﬁdence bands for survival functions with censored data: a comparative study. <em>Technometrics</em>, 26, pp. 265–275.</li>
 <li>Rothman, K.J., 1978. Estimation of confidence limits for the cumulative probability of survival in life table analysis. <em>Journal of Chronic Diseases</em>, 31(8), pp. 557–560.</li>
+<li>Temkin, N.R., 1978. An analysis for transient states with application to tumor shrinkage. <em>Biometrics</em>, 34(4), pp. 571–580.</li>
 <li>Thomas, D.R. and Grunkemeier, G.L., 1975. Confidence interval estimation of survival probabilities for censored data. <em>Journal of the American Statistical Association</em>, 70(352), pp. 865–871.</li>
 </ol>
 </div>

@@ -12,8 +12,8 @@ ggKM(
   breaks.t = NULL,
   CI = "cloglog",
   CI.alpha = 0.2,
-  colors = c("#0087BD", "#C40233", "#009F6B", "#FEA500", "#9755AE", "#33B1BD", "#FFD300",
-    "#D8668B"),
+  colors = c("#0087BD", "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300",
+    "#EC9696"),
   digits.fixed = 1,
   grid.color = grDevices::rgb(0.95, 0.95, 0.95),
   grid.s = seq(0, 1, 0.25),
@@ -27,10 +27,10 @@ ggKM(
   legend.nrow = NULL,
   legend.pos = c(1, 1),
   legend.text.align = 1,
-  margin.KM.b = 0,
-  margin.KM.l = 0,
-  margin.KM.r = 0,
-  margin.KM.t = 4,
+  margin.plot.b = 0,
+  margin.plot.l = 0,
+  margin.plot.r = 0,
+  margin.plot.t = 4,
   margin.risk = 16,
   line.width = 0.5,
   line.height = 0.025,
@@ -88,7 +88,7 @@ package)
 \item{CI.alpha}{Alpha transparency of the confidence intervals. Default =
 \code{0.2}.}
 
-\item{colors}{Vector of colors of the survival curves. Default = \code{c("#0087BD",  "#C40233", "#009F6B", "#FEA500", "#9755AE", "#33B1BD", "#FFD300", "#D8668B")}.}
+\item{colors}{Vector of colors of the curves. Default = \code{c("#0087BD",  "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")}.}
 
 \item{digits.fixed}{Number of decimal places for the risk table if \code{weights}
 are used. Default = \code{1}.}
@@ -129,17 +129,17 @@ Set to \code{"none"} if \code{group} is \code{NULL}.}
 \item{legend.text.align}{Legend text alignment: \code{0} = left, \code{0.5} = center,
 \code{1} = right. Default = \code{1}.}
 
-\item{margin.KM.b}{Numeric value specifying the size of the Kaplan–Meier plot
-bottom margin in points. Default = \code{0}.}
+\item{margin.plot.b}{Numeric value specifying the size of the plot bottom
+margin in points. Default = \code{0}.}
 
-\item{margin.KM.l}{Numeric value specifying the size of the Kaplan–Meier plot
-left margin in points. Default = \code{0}.}
+\item{margin.plot.l}{Numeric value specifying the size of the plot left
+margin in points. Default = \code{0}.}
 
-\item{margin.KM.r}{Numeric value specifying the size of the Kaplan–Meier plot
-right margin in points. Default = \code{0}.}
+\item{margin.plot.r}{Numeric value specifying the size of the plot right
+margin in points. Default = \code{0}.}
 
-\item{margin.KM.t}{Numeric value specifying the size of the Kaplan–Meier plot
-top margin in points. Default = \code{4}.}
+\item{margin.plot.t}{Numeric value specifying the size of the plot top margin
+in points. Default = \code{4}.}
 
 \item{margin.risk}{Numeric value specifying the horizontal spacing between
 the risk table labels and the risk table. Default = \code{16}.}

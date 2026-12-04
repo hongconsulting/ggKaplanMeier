@@ -9,7 +9,7 @@ table."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ggKaplanMeier</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,8 +49,8 @@ table.</p>
 <span>  breaks.t <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  CI <span class="op">=</span> <span class="st">"cloglog"</span>,</span>
 <span>  CI.alpha <span class="op">=</span> <span class="fl">0.2</span>,</span>
-<span>  colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0087BD"</span>, <span class="st">"#C40233"</span>, <span class="st">"#009F6B"</span>, <span class="st">"#FEA500"</span>, <span class="st">"#9755AE"</span>, <span class="st">"#33B1BD"</span>, <span class="st">"#FFD300"</span>,</span>
-<span>    <span class="st">"#D8668B"</span><span class="op">)</span>,</span>
+<span>  colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0087BD"</span>, <span class="st">"#C40233"</span>, <span class="st">"#009F6B"</span>, <span class="st">"#F47600"</span>, <span class="st">"#8E52BD"</span>, <span class="st">"#62B2B6"</span>, <span class="st">"#FFD300"</span>,</span>
+<span>    <span class="st">"#EC9696"</span><span class="op">)</span>,</span>
 <span>  digits.fixed <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  grid.color <span class="op">=</span> <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0.95</span>, <span class="fl">0.95</span>, <span class="fl">0.95</span><span class="op">)</span>,</span>
 <span>  grid.s <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span>,</span>
@@ -64,10 +64,10 @@ table.</p>
 <span>  legend.nrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  legend.pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  legend.text.align <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  margin.KM.b <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.l <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.r <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  margin.KM.t <span class="op">=</span> <span class="fl">4</span>,</span>
+<span>  margin.plot.b <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.l <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.r <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  margin.plot.t <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  margin.risk <span class="op">=</span> <span class="fl">16</span>,</span>
 <span>  line.width <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  line.height <span class="op">=</span> <span class="fl">0.025</span>,</span>
@@ -138,7 +138,7 @@ package)</p></li>
 
 
 <dt id="arg-colors">colors<a class="anchor" aria-label="anchor" href="#arg-colors"></a></dt>
-<dd><p>Vector of colors of the survival curves. Default = <code>c("#0087BD",  "#C40233", "#009F6B", "#FEA500", "#9755AE", "#33B1BD", "#FFD300", "#D8668B")</code>.</p></dd>
+<dd><p>Vector of colors of the curves. Default = <code>c("#0087BD",  "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")</code>.</p></dd>
 
 
 <dt id="arg-digits-fixed">digits.fixed<a class="anchor" aria-label="anchor" href="#arg-digits-fixed"></a></dt>
@@ -206,24 +206,24 @@ Set to <code>"none"</code> if <code>group</code> is <code>NULL</code>.</p></dd>
 <code>1</code> = right. Default = <code>1</code>.</p></dd>
 
 
-<dt id="arg-margin-km-b">margin.KM.b<a class="anchor" aria-label="anchor" href="#arg-margin-km-b"></a></dt>
-<dd><p>Numeric value specifying the size of the Kaplan–Meier plot
-bottom margin in points. Default = <code>0</code>.</p></dd>
+<dt id="arg-margin-plot-b">margin.plot.b<a class="anchor" aria-label="anchor" href="#arg-margin-plot-b"></a></dt>
+<dd><p>Numeric value specifying the size of the plot bottom
+margin in points. Default = <code>0</code>.</p></dd>
 
 
-<dt id="arg-margin-km-l">margin.KM.l<a class="anchor" aria-label="anchor" href="#arg-margin-km-l"></a></dt>
-<dd><p>Numeric value specifying the size of the Kaplan–Meier plot
-left margin in points. Default = <code>0</code>.</p></dd>
+<dt id="arg-margin-plot-l">margin.plot.l<a class="anchor" aria-label="anchor" href="#arg-margin-plot-l"></a></dt>
+<dd><p>Numeric value specifying the size of the plot left
+margin in points. Default = <code>0</code>.</p></dd>
 
 
-<dt id="arg-margin-km-r">margin.KM.r<a class="anchor" aria-label="anchor" href="#arg-margin-km-r"></a></dt>
-<dd><p>Numeric value specifying the size of the Kaplan–Meier plot
-right margin in points. Default = <code>0</code>.</p></dd>
+<dt id="arg-margin-plot-r">margin.plot.r<a class="anchor" aria-label="anchor" href="#arg-margin-plot-r"></a></dt>
+<dd><p>Numeric value specifying the size of the plot right
+margin in points. Default = <code>0</code>.</p></dd>
 
 
-<dt id="arg-margin-km-t">margin.KM.t<a class="anchor" aria-label="anchor" href="#arg-margin-km-t"></a></dt>
-<dd><p>Numeric value specifying the size of the Kaplan–Meier plot
-top margin in points. Default = <code>4</code>.</p></dd>
+<dt id="arg-margin-plot-t">margin.plot.t<a class="anchor" aria-label="anchor" href="#arg-margin-plot-t"></a></dt>
+<dd><p>Numeric value specifying the size of the plot top margin
+in points. Default = <code>4</code>.</p></dd>
 
 
 <dt id="arg-margin-risk">margin.risk<a class="anchor" aria-label="anchor" href="#arg-margin-risk"></a></dt>

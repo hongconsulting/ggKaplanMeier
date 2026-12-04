@@ -173,8 +173,8 @@ ggKM.WH <- function(data_input, method) {
 #'   }
 #' @param CI.alpha Alpha transparency of the confidence intervals. Default = 
 #' `0.2`.
-#' @param colors Vector of colors of the survival curves. Default = `c("#0087BD", 
-#' "#C40233", "#009F6B", "#FEA500", "#9755AE", "#33B1BD", "#FFD300", "#D8668B")`.
+#' @param colors Vector of colors of the curves. Default = `c("#0087BD", 
+#' "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")`.
 #' @param digits.fixed Number of decimal places for the risk table if `weights` 
 #' are used. Default = `1`.
 #' @param grid.color Gridline color. Default = `grDevices::rgb(0.95, 0.95, 0.95)`.
@@ -203,14 +203,14 @@ ggKM.WH <- function(data_input, method) {
 #' `1` = right. Default = `1`.
 #' @param line.width Line width survival curves and censor marks. Default = `0.5`.
 #' @param line.height Height of censor marks. Default = `0.025`.
-#' @param margin.KM.b Numeric value specifying the size of the Kaplan–Meier plot
-#' bottom margin in points. Default = `0`.
-#' @param margin.KM.l Numeric value specifying the size of the Kaplan–Meier plot
-#' left margin in points. Default = `0`.
-#' @param margin.KM.r Numeric value specifying the size of the Kaplan–Meier plot
-#' right margin in points. Default = `0`.
-#' @param margin.KM.t Numeric value specifying the size of the Kaplan–Meier plot
-#' top margin in points. Default = `4`.
+#' @param margin.plot.b Numeric value specifying the size of the plot bottom 
+#' margin in points. Default = `0`.
+#' @param margin.plot.l Numeric value specifying the size of the plot left 
+#' margin in points. Default = `0`.
+#' @param margin.plot.r Numeric value specifying the size of the plot right 
+#' margin in points. Default = `0`.
+#' @param margin.plot.t Numeric value specifying the size of the plot top margin 
+#' in points. Default = `4`.
 #' @param margin.risk Numeric value specifying the horizontal spacing between 
 #' the risk table labels and the risk table. Default = `16`. 
 #' @param max.t Optional numeric value specifying the maximum time up to which 
@@ -314,8 +314,8 @@ ggKM.WH <- function(data_input, method) {
 ggKM <- function(time, status, group = NULL,
                  breaks.s = seq(0, 1, 0.25), breaks.t = NULL,
                  CI = "cloglog", CI.alpha = 0.2,
-                 colors = c("#0087BD", "#C40233", "#009F6B", "#FEA500", 
-                            "#9755AE", "#33B1BD", "#FFD300", "#D8668B"),
+                 colors = c("#0087BD", "#C40233", "#009F6B", "#F47600",
+                            "#8E52BD", "#62B2B6",  "#FFD300", "#EC9696"),
                  digits.fixed = 1,
                  grid.color = grDevices::rgb(0.95, 0.95, 0.95),
                  grid.s = seq(0, 1, 0.25), grid.t = NULL, grid.width = 0.5,
@@ -323,7 +323,7 @@ ggKM <- function(time, status, group = NULL,
                  legend.label.pos = "left", 
                  legend.labels = NULL, legend.ncol = NULL, legend.nrow = NULL,
                  legend.pos = c(1, 1), legend.text.align = 1,
-                 margin.KM.b = 0, margin.KM.l = 0, margin.KM.r = 0, margin.KM.t = 4,
+                 margin.plot.b = 0, margin.plot.l = 0, margin.plot.r = 0, margin.plot.t = 4,
                  margin.risk = 16, line.width = 0.5, line.height = 0.025, max.t = NULL,
                  risk.table = 2, risk.table.prop = 0.1, risk.table.zero = FALSE,
                  t.labels = NULL,
@@ -410,8 +410,8 @@ ggKM <- function(time, status, group = NULL,
                    legend.text = ggplot2::element_text(size = textsize.legend),
                    legend.text.align = legend.text.align, 
                    legend.title = ggplot2::element_blank(),
-                   plot.margin = ggplot2::margin(t = margin.KM.t, r = margin.KM.r, 
-                                                 b = margin.KM.b, l = margin.KM.l))
+                   plot.margin = ggplot2::margin(t = margin.plot.t, r = margin.plot.r, 
+                                                 b = margin.plot.b, l = margin.plot.l))
   if (CI != "none") {
     g_KM <- g_KM +
       ggplot2::geom_ribbon(data = data_pruned, 
@@ -641,7 +641,8 @@ ggKM.surv.extra <- function(input) {
 #' supplied limits and arm 1 uses Greenwood's variance with the complementary
 #' log–log transformation.
 #' @param digits.fixed Decimal places for arm 0's number at risk. Default = `1`.
-#' @details Other arguments are as in `ggKM`. No censor marks are drawn for arm 0.
+#' @inheritParams ggKM
+#' @details No censor marks are drawn for arm 0.
 #' @examples
 #' data <- survival::lung
 #' KMtime0 <- c(0.164, 0.361, 0.394, 0.427, 0.493, 0.854, 0.986, 1.019,
@@ -783,7 +784,7 @@ ggKM.Xvs1 <- function(KMtime0, KMlower0, KMsurv0, KMupper0, KMatrisk0,
                       legend.label.pos = "left",
                       legend.labels = NULL, legend.ncol = NULL, legend.nrow = NULL,
                       legend.pos = c(1, 1), legend.text.align = 1,
-                      margin.KM.b = 0, margin.KM.l = 0, margin.KM.r = 0, margin.KM.t = 4,
+                      margin.plot.b = 0, margin.plot.l = 0, margin.plot.r = 0, margin.plot.t = 4,
                       margin.risk = 16, line.width = 0.5, line.height = 0.025, max.t = NULL,
                       risk.table = 2, risk.table.prop = 0.1, t.labels = NULL,
                       textsize.axis = 12, textsize.legend = 12, textsize.risk = 12,
@@ -838,8 +839,8 @@ ggKM.Xvs1 <- function(KMtime0, KMlower0, KMsurv0, KMupper0, KMatrisk0,
                    legend.text = ggplot2::element_text(size = textsize.legend),
                    legend.text.align = legend.text.align,
                    legend.title = ggplot2::element_blank(),
-                   plot.margin = ggplot2::margin(t = margin.KM.t, r = margin.KM.r,
-                                                 b = margin.KM.b, l = margin.KM.l))
+                   plot.margin = ggplot2::margin(t = margin.plot.t, r = margin.plot.r,
+                                                 b = margin.plot.b, l = margin.plot.l))
   if (CI) {
     g_KM <- g_KM +
       ggplot2::geom_ribbon(data = data_pruned,

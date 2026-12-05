@@ -13,7 +13,7 @@ under follow-up."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ggKaplanMeier</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,7 +56,7 @@ under follow-up.</p>
 <span>  <span class="va">state</span>,</span>
 <span>  breaks.s <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span>,</span>
 <span>  breaks.t <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  censor <span class="op">=</span> <span class="st">"censor"</span>,</span>
+<span>  censorname <span class="op">=</span> <span class="st">"censor"</span>,</span>
 <span>  CI <span class="op">=</span> <span class="st">"logit"</span>,</span>
 <span>  CI.alpha <span class="op">=</span> <span class="fl">0.2</span>,</span>
 <span>  CI.n.boot <span class="op">=</span> <span class="fl">1000</span>,</span>
@@ -111,7 +111,7 @@ under follow-up.</p>
 
 
 <dt id="arg-event">event<a class="anchor" aria-label="anchor" href="#arg-event"></a></dt>
-<dd><p>Vector of the state entered at <code>tstop</code>, or <code>censor</code> if the
+<dd><p>Vector of the state entered at <code>tstop</code>, or <code>censorname</code> if the
 interval ends in censoring.</p></dd>
 
 
@@ -133,7 +133,7 @@ constant within patient).</p></dd>
 <code>seq(0, max(tstop), by = 12)</code>.</p></dd>
 
 
-<dt id="arg-censor">censor<a class="anchor" aria-label="anchor" href="#arg-censor"></a></dt>
+<dt id="arg-censorname">censorname<a class="anchor" aria-label="anchor" href="#arg-censorname"></a></dt>
 <dd><p>Value of <code>event</code> that indicates censoring. Default =
 <code>"censor"</code>.</p></dd>
 

@@ -13,7 +13,7 @@ ggAJ(
   state,
   breaks.s = seq(0, 1, 0.25),
   breaks.t = NULL,
-  censor = "censor",
+  censorname = "censor",
   CI = "logit",
   CI.alpha = 0.2,
   CI.n.boot = 1000,
@@ -57,7 +57,7 @@ ggAJ(
 
 \item{tstop}{Numeric vector of interval stop times.}
 
-\item{event}{Vector of the state entered at \code{tstop}, or \code{censor} if the
+\item{event}{Vector of the state entered at \code{tstop}, or \code{censorname} if the
 interval ends in censoring.}
 
 \item{group}{Optional integer vector grouping variable (one value per row;
@@ -70,7 +70,7 @@ constant within patient).}
 \item{breaks.t}{X-axis (time) tick marks. Default =
 \code{seq(0, max(tstop), by = 12)}.}
 
-\item{censor}{Value of \code{event} that indicates censoring. Default =
+\item{censorname}{Value of \code{event} that indicates censoring. Default =
 \code{"censor"}.}
 
 \item{CI}{String indicating the CI type:

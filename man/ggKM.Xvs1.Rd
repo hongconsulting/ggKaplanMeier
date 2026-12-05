@@ -75,7 +75,8 @@ log–log transformation.}
 \item{CI.alpha}{Alpha transparency of the confidence intervals. Default =
 \code{0.2}.}
 
-\item{colors}{Vector of colors of the curves. Default = \code{c("#0087BD",  "#C40233", "#009F6B", "#F47600", "#8E52BD", "#62B2B6", "#FFD300", "#EC9696")}.}
+\item{colors}{Vector of colors of the two survival curves. Default =
+\code{c("#0087BD", "#C40233")}.}
 
 \item{digits.fixed}{Decimal places for arm 0's number at risk. Default = \code{1}.}
 

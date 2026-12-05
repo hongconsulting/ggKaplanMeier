@@ -31,7 +31,7 @@ You can install the development version of ggKaplanMeier from
 remotes::install_github("hongconsulting/ggKaplanMeier")
 ```
 
-## Example: NCCTG lung cancer data
+## Example 1: NCCTG lung cancer data
 
 ``` r
 library(ggKaplanMeier)
@@ -57,7 +57,7 @@ print(ggKM.surv.extra(fig1b))
 
 ![](man/figures/README-example_1-3.png)<!-- -->
 
-## Example: Dukes stage B/C colon cancer study
+## Example 2: Dukes stage B/C colon cancer study
 
 ``` r
 library(ggKaplanMeier)
@@ -73,7 +73,7 @@ print(fig1)
 
 ![](man/figures/README-example_2-1.png)<!-- -->
 
-## Example: custom CI function
+## Example 3: custom CI function
 
 ``` r
 library(ggKaplanMeier)
@@ -91,7 +91,7 @@ print(fig1)
 
 ![](man/figures/README-example_3-1.png)<!-- -->
 
-## Example: pooled multiple imputation estimate versus single-dataset Kaplan–Meier estimate
+## Example 4: pooled multiple imputation estimate versus single-dataset Kaplan–Meier estimate
 
 The arm 0 curve is the pooled Kaplan–Meier estimate, by Rubin’s rules,
 across 1000 bootstrap resamples of `survival::lung`, standing in for
@@ -111,7 +111,7 @@ print(fig1)
 
 ![](man/figures/README-example_4-1.png)<!-- -->
 
-## Example: multistate model (Aalen–Johansen)
+## Example 5: multistate model (Aalen–Johansen)
 
 Probability of being in complete remission (CR) in an acute myeloid
 leukaemia trial. Patients enter CR and may leave it by relapse or death.

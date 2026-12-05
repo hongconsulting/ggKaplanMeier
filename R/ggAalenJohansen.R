@@ -16,13 +16,13 @@ ggAJ.pstate <- function(fit, state, times) {
   return(output)
 }
 
-ggAJ.bootstrap <- function(data_input, state, censor, n_boot) {
+ggAJ.bootstrap <- function(data_input, state, censorname, n_boot) {
   factors <- unique(data_input$strata)
   output <- list()
   for (f in factors) {
     subdata_input <- data_input[data_input$strata == f,]
     # every step of a resampled curve falls on one of these times
-    times <- sort(unique(c(0, subdata_input$tstop[subdata_input$event != censor])))
+    times <- sort(unique(c(0, subdata_input$tstop[subdata_input$event != censorname])))
     surv <- ggAJ.pstate(ggAJ.fit(subdata_input, "none"), state, times)
     ids <- unique(subdata_input$id)
     rows_by_id <- split(seq_len(nrow(subdata_input)), subdata_input$id)
@@ -75,7 +75,7 @@ ggAJ.logit <- function(data_input, state) {
 #' @param id Vector of patient identifiers.
 #' @param tstart Numeric vector of interval start times.
 #' @param tstop Numeric vector of interval stop times.
-#' @param event Vector of the state entered at `tstop`, or `censor` if the
+#' @param event Vector of the state entered at `tstop`, or `censorname` if the
 #' interval ends in censoring.
 #' @param group Optional integer vector grouping variable (one value per row;
 #' constant within patient).
@@ -83,7 +83,7 @@ ggAJ.logit <- function(data_input, state) {
 #' @param breaks.s Y-axis (probability) tick marks. Default = `seq(0, 1, 0.25)`.
 #' @param breaks.t X-axis (time) tick marks. Default =
 #' `seq(0, max(tstop), by = 12)`.
-#' @param censor Value of `event` that indicates censoring. Default =
+#' @param censorname Value of `event` that indicates censoring. Default =
 #' `"censor"`.
 #' @param CI String indicating the CI type:
 #'   \itemize{
@@ -161,7 +161,7 @@ ggAJ.logit <- function(data_input, state) {
 #' print(fig1)
 #' @export
 ggAJ <- function(id, tstart, tstop, event, group = NULL, state,
-                 breaks.s = seq(0, 1, 0.25), breaks.t = NULL, censor = "censor",
+                 breaks.s = seq(0, 1, 0.25), breaks.t = NULL, censorname = "censor",
                  CI = "logit", CI.alpha = 0.2, CI.n.boot = 1000, CI.seed = NULL,
                  colors = c("#0087BD", "#C40233", "#009F6B", "#F47600",
                             "#8E52BD", "#62B2B6",  "#FFD300", "#EC9696"),
@@ -182,7 +182,7 @@ ggAJ <- function(id, tstart, tstop, event, group = NULL, state,
   if (n_missing > 0) stop("[ggAJ] id, tstart, tstop, event and group must not contain missing values")
   event <- as.character(event)
   states <- unique(event)
-  states <- states[states != censor]
+  states <- states[states != censorname]
   if (sum(states == state) == 0) stop("[ggAJ] state not found in event")
   colors <- c(colors, "#00000000") # need an extra dummy color
   group <- as.numeric(group)
@@ -194,11 +194,11 @@ ggAJ <- function(id, tstart, tstop, event, group = NULL, state,
   if (is.null(title.s)) title.s <- paste("Probability in", state)
   # the first level of event must be censoring
   data_input <- data.frame("id" = id, "tstart" = tstart, "tstop" = tstop,
-                           "event" = factor(event, levels = c(censor, states)),
+                           "event" = factor(event, levels = c(censorname, states)),
                            "strata" = group, "time" = tstop)
   if (CI == "bootstrap") {
     if (!is.null(CI.seed)) set.seed(CI.seed)
-    data_summary <- ggAJ.bootstrap(data_input, state, censor, CI.n.boot)
+    data_summary <- ggAJ.bootstrap(data_input, state, censorname, CI.n.boot)
   } else if (CI == "logit" | CI == "none") {
     data_summary <- ggAJ.logit(data_input, state)
   } else stop("[ggAJ] invalid CI")

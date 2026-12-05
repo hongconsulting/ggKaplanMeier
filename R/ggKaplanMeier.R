@@ -640,6 +640,8 @@ ggKM.surv.extra <- function(input) {
 #' @param CI Logical; draw confidence intervals. Default = `TRUE`. Arm 0 uses the
 #' supplied limits and arm 1 uses Greenwood's variance with the complementary
 #' log–log transformation.
+#' @param colors Vector of colors of the two survival curves. Default =
+#' `c("#0087BD", "#C40233")`.
 #' @param digits.fixed Decimal places for arm 0's number at risk. Default = `1`.
 #' @inheritParams ggKM
 #' @details No censor marks are drawn for arm 0.
